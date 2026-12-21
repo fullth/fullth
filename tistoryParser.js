@@ -1,18 +1,16 @@
 import { writeFileSync } from 'node:fs';
 import Parser from "rss-parser";
+import { fetchRss } from './fetchRss.js';
 
 let text = `## 📕 Latest Blog Posts
 [![Readme Update](https://github.com/fullth/fullth/actions/workflows/main.yml/badge.svg)](https://github.com/fullth/fullth/actions/workflows/main.yml)</br>
 `;
 
-// rss-parser 생성
-const parser = new Parser({
-  headers: {
-    Accept: 'application/rss+xml, application/xml, text/xml; q=0.1',
-  }});
+const parser = new Parser();
 
 (async () => {
-  const feed = await parser.parseURL('https://fullth.tistory.com/rss');
+  const xml = await fetchRss('https://fullth.tistory.com/rss');
+  const feed = await parser.parseString(xml);
 
   for (let i = 0; i < 5; i++) {
     const {title, link} = feed.items[i];
